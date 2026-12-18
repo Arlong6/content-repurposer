@@ -21,7 +21,6 @@ export default defineConfig({
             lib: {
               entry: {
                 background: resolve(__dirname, 'src/background/index.ts'),
-                content: resolve(__dirname, 'src/content/extractor.ts'),
               },
               formats: ['es'],
             },

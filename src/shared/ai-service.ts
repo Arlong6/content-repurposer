@@ -54,9 +54,10 @@ Example: {"twitter": "...", "linkedin": "..."}
 
 Return ONLY the JSON, no markdown fences.`;
 
-  const response = await fetch(`${API_URL}?key=${apiKey}`, {
+  // Key goes in a header, not the URL, so it stays out of URL logs and error messages.
+  const response = await fetch(API_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
